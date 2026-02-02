@@ -13,18 +13,18 @@ import {
 const services = [
   {
     id: 1,
-    title: "Leak Detection",
-    desc: "Non-destructive acoustic tracing to find hidden leaks behind walls and floors.",
-    icon: <MdOutlineWaterDrop />,
+    title: "Boiler Services",
+    desc: "Gas Safe Registered. Servicing, repairs, and breakdown coverage.",
+    icon: <MdThermostat />,
     image:
-      "https://img.freepik.com/free-photo/male-worker-operating-machinery-factory_107420-96043.jpg",
-    colSpan: "md:col-span-2 lg:col-span-2",
+      "https://img.freepik.com/free-photo/worker-repairing-water-heater_23-2149334230.jpg",
+    colSpan: "md:col-span-1 lg:col-span-1",
     delay: 0.1,
   },
   {
     id: 2,
     title: "Emergency Repairs",
-    desc: "24/7 rapid response for bursts and floods.",
+    desc: "Rapid response for bursts, leaks, and boiler breakdowns. 30 minute response.",
     icon: <MdWarning />,
     image:
       "https://img.freepik.com/free-photo/service-maintenance-worker-repairing_23-2149176719.jpg",
@@ -34,17 +34,17 @@ const services = [
   {
     id: 3,
     title: "General Plumbing",
-    desc: "Taps, toilets, and pipe repairs.",
+    desc: "Taps, toilets, leaks, and pipe repairs.",
     icon: <MdPlumbing />,
     image:
-      "https://img.freepik.com/free-photo/worker-repairing-water-heater_23-2149334230.jpg",
+      "https://img.freepik.com/free-photo/high-angle-man-working-as-plumber_23-2150746327.jpg",
     colSpan: "md:col-span-1 lg:col-span-1",
     delay: 0.3,
   },
   {
     id: 4,
-    title: "Luxury Bathrooms",
-    desc: "High-end design and installation.",
+    title: "Bathrooms",
+    desc: "Luxury bathrooms, wet rooms, and disabled adaptations.",
     icon: <MdOutlineBathtub />,
     image:
       "https://img.freepik.com/free-photo/view-plumber-tool-box-ready-fixing-problems-bathroom_23-2150990694.jpg",
@@ -54,20 +54,20 @@ const services = [
   {
     id: 5,
     title: "Heating Systems",
-    desc: "Radiator balancing, valve replacements, and power flushing for maximum efficiency.",
-    icon: <MdThermostat />,
+    desc: "Radiators, underfloor heating, and power flushing.",
+    icon: <MdOutlineWaterDrop />,
     image:
       "https://img.freepik.com/free-photo/male-plumber-working-fix-problems-client-s-house_23-2150990696.jpg",
-    colSpan: "md:col-span-2 lg:col-span-2",
+    colSpan: "md:col-span-1 lg:col-span-1",
     delay: 0.5,
   },
   {
     id: 6,
-    title: "Appliance Install",
-    desc: "Washing machines & dishwashers.",
+    title: "Landlord Safety",
+    desc: "Gas Safe certificates and annual safety checks.",
     icon: <MdBuild />,
     image:
-      "https://img.freepik.com/free-photo/high-angle-man-working-as-plumber_23-2150746327.jpg",
+      "https://img.freepik.com/free-photo/technician-checking-heating-system-boiler-room_169016-55756.jpg",
     colSpan: "md:col-span-1 lg:col-span-1",
     delay: 0.6,
   },
@@ -75,93 +75,65 @@ const services = [
 
 const Services: React.FC = () => {
   return (
-    <section id="services" className="py-24 bg-slate-50">
+    <section id="services" className="py-24 bg-white">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-          <div className="max-w-2xl">
-            <h2 className="text-brand-blue font-bold tracking-widest uppercase text-sm mb-3">
-              Our Expertise
-            </h2>
-            <h3 className="font-display font-black text-4xl md:text-5xl text-slate-900 leading-tight">
-              Comprehensive
-              <br />
-              Plumbing Solutions
-            </h3>
-          </div>
-          <p className="text-slate-600 text-lg max-w-md pb-2">
-            Professional, reliable, and neat work guaranteed for every job, big
-            or small.
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <h2 className="text-accent-orange font-bold tracking-widest uppercase text-sm mb-3">
+            What We Do
+          </h2>
+          <h3 className="font-display font-black text-4xl text-brand-blue mb-6">
+            Full Range of Plumbing Services
+          </h3>
+          <p className="text-slate-600 text-lg">
+            From small leaks to full installations, we handle it all with the
+            same level of care and professionalism.
           </p>
         </div>
 
-        {/* Creative Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[350px]">
+        {/* Simple, Clean Grid Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service) => (
             <motion.div
               key={service.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: service.delay, duration: 0.5 }}
-              className={`group relative rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 cursor-pointer ${service.colSpan}`}>
-              {/* Background Image */}
-              <div className="absolute inset-0">
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 transition-opacity duration-300 group-hover:via-black/50"></div>
-
-                {/* Hover Accent Flash */}
-                <div className="absolute inset-0 bg-brand-blue/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 mix-blend-overlay"></div>
+              transition={{ delay: service.delay, duration: 0.4 }}
+              className="bg-brand-light rounded-xl p-8 border border-gray-100 hover:border-brand-blue/30 hover:shadow-lg transition-all duration-300 group">
+              <div className="w-14 h-14 bg-white rounded-lg flex items-center justify-center text-brand-blue text-2xl shadow-sm mb-6 group-hover:bg-brand-blue group-hover:text-white transition-colors">
+                {service.icon}
               </div>
 
-              {/* Content */}
-              <div className="absolute inset-0 p-8 flex flex-col justify-end">
-                {/* Icon (Top Right) */}
-                <div className="absolute top-6 right-6 w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white text-xl border border-white/20 shadow-lg group-hover:bg-brand-blue group-hover:border-brand-blue transition-colors duration-300">
-                  {service.icon}
-                </div>
+              <h4 className="font-display font-bold text-xl text-slate-800 mb-3 group-hover:text-brand-blue transition-colors">
+                {service.title}
+              </h4>
 
-                <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                  <h4 className="font-display font-bold text-3xl text-white mb-2 leading-tight">
-                    {service.title}
-                  </h4>
-                  <div className="h-1 w-12 bg-brand-blue rounded-full mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  <p className="text-slate-200 text-lg font-medium leading-relaxed opacity-90 mb-4">
-                    {service.desc}
-                  </p>
+              <p className="text-slate-600 leading-relaxed mb-6">
+                {service.desc}
+              </p>
 
-                  <a
-                    href="tel:+447379786171"
-                    className="flex items-center gap-2 text-white font-bold text-sm uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
-                    Book Service <MdArrowForward className="text-lg" />
-                  </a>
-                </div>
-              </div>
+              <a
+                href="#contact"
+                className="flex items-center gap-2 text-sm font-bold text-accent-orange hover:text-orange-700 transition-colors">
+                Book This Service <MdArrowForward />
+              </a>
             </motion.div>
           ))}
         </div>
 
-        {/* Integrated CTA Strip */}
-        <div className="mt-16 bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xl">
-              <MdBuild />
-            </div>
-            <div>
-              <p className="font-bold text-slate-900">Need something else?</p>
-              <p className="text-slate-500 text-sm">
-                We handle all custom plumbing requests.
-              </p>
-            </div>
-          </div>
+        {/* CTA Banner */}
+        <div className="mt-16 bg-brand-blue rounded-xl p-8 md:p-12 text-center text-white shadow-xl shadow-blue-900/10">
+          <h4 className="font-display font-bold text-2xl md:text-3xl mb-4">
+            Unsure what's wrong?
+          </h4>
+          <p className="text-blue-100 text-lg mb-8 max-w-xl mx-auto">
+            Give us a call. We're happy to give meaningful advice and
+            investigate the issue.
+          </p>
           <a
-            href="tel:+447379786171"
-            className="text-brand-blue font-bold hover:underline decoration-2 underline-offset-4">
-            Speak to an expert &rarr;
+            href="tel:+447809686972"
+            className="inline-flex items-center gap-2 bg-white text-brand-blue px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition-colors">
+            Call Chris for Advice
           </a>
         </div>
       </div>
